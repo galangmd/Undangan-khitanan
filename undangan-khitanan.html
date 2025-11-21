@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Khitanan</title>
+    <!-- Google Fonts - Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0BA360 0%, #3CBA92 100%);
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: translateY(0);
+            position: relative;
+        }
+
+        .page.hidden {
+            display: none;
+        }
+
+        /* Halaman 1 - Landing */
+        .page-1 {
+            background: linear-gradient(135deg, #0BA360 0%, #3CBA92 100%);
+            position: relative;
+        }
+
+        .page-1::before {
+            content: '☪️';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.05;
+            top: 10%;
+            right: 10%;
+            pointer-events: none;
+        }
+
+        .page-1::after {
+            content: '🕌';
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.05;
+            bottom: 15%;
+            left: 5%;
+            pointer-events: none;
+        }
+
+        .landing-content {
+            background: transparent;
+            padding: 50px 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .landing-content h1 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.5px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        /* Foto Anak di Landing Page */
+        .landing-photo {
+            margin-bottom: 25px;
+        }
+
+        .photo-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border: 5px solid white;
+            position: relative;
+        }
+
+        .photo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            color: white;
+        }
+
+        /* Nama Anak di Landing Page */
+        .child-name {
+            font-size: 2em;
+            color: white;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            margin: 15px 0;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .landing-content .subtitle {
+            color: white;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+        }
+
+        .guest-name {
+            font-size: 1.5em;
+            color: white;
+            font-weight: 600;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.95);
+            color: #0BA360;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-top: 20px;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.3px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            background: white;
+        }
+
+        /* Halaman 2 - Profil */
+        .page-2 {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            position: relative;
+        }
+
+        .page-2::before {
+            content: '🌙';
+            position: absolute;
+            font-size: 180px;
+            opacity: 0.06;
+            top: 15%;
+            left: 10%;
+            pointer-events: none;
+        }
+
+        .page-2::after {
+            content: '⭐';
+            position: absolute;
+            font-size: 100px;
+            opacity: 0.08;
+            bottom: 20%;
+            right: 15%;
+            pointer-events: none;
+        }
+
+        .profile-card {
+            background: transparent;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5em;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border: 5px solid white;
+        }
+
+        .profile-card h2 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.5px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .profile-info {
+            color: white;
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin: 20px 0;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Halaman 3 - Detail Acara */
+        .page-3 {
+            background: linear-gradient(135deg, #06beb6 0%, #48b1bf 100%);
+            position: relative;
+        }
+
+        .page-3::before {
+            content: '📖';
+            position: absolute;
+            font-size: 160px;
+            opacity: 0.05;
+            top: 20%;
+            right: 8%;
+            pointer-events: none;
+        }
+
+        .page-3::after {
+            content: '🤲';
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.06;
+            bottom: 10%;
+            left: 10%;
+            pointer-events: none;
+        }
+
+        .event-details {
+            background: transparent;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .event-details h2 {
+            color: white;
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.5px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .detail-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid white;
+            backdrop-filter: blur(10px);
+        }
+
+        .detail-item .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .detail-item h3 {
+            color: white;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .detail-item p {
+            color: white;
+            font-size: 1.1em;
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        /* Halaman 4 - Maps */
+        .page-4 {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            position: relative;
+        }
+
+        .page-4::before {
+            content: '🕋';
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.05;
+            top: 10%;
+            left: 15%;
+            pointer-events: none;
+        }
+
+        .page-4::after {
+            content: '🌿';
+            position: absolute;
+            font-size: 100px;
+            opacity: 0.07;
+            bottom: 15%;
+            right: 10%;
+            pointer-events: none;
+        }
+
+        .maps-container {
+            background: transparent;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .maps-container h2 {
+            color: white;
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.5px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Halaman 5 - Countdown & Ucapan */
+        .page-5 {
+            background: linear-gradient(135deg, #16a085 0%, #f4d03f 100%);
+            position: relative;
+        }
+
+        .page-5::before {
+            content: '✨';
+            position: absolute;
+            font-size: 140px;
+            opacity: 0.06;
+            top: 15%;
+            right: 12%;
+            pointer-events: none;
+        }
+
+        .page-5::after {
+            content: '🌸';
+            position: absolute;
+            font-size: 110px;
+            opacity: 0.07;
+            bottom: 20%;
+            left: 8%;
+            pointer-events: none;
+        }
+
+        .countdown-wishes {
+            background: transparent;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 700px;
+            width: 100%;
+        }
+
+        .countdown-wishes h2 {
+            color: white;
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.5px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 100px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .countdown-item .number {
+            font-size: 2.5em;
+            font-weight: 700;
+            display: block;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .countdown-item .label {
+            font-size: 1em;
+            margin-top: 5px;
+        }
+
+        .wishes-form {
+            margin-top: 30px;
+        }
+
+        .wishes-form input,
+        .wishes-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
+            font-size: 1em;
+            margin-bottom: 15px;
+            font-family: inherit;
+        }
+
+        .wishes-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .wishes-list {
+            margin-top: 30px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .wish-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid white;
+            backdrop-filter: blur(10px);
+        }
+
+        .wish-item .name {
+            font-weight: 600;
+            color: white;
+            margin-bottom: 5px;
+            font-family: 'Poppins', sans-serif;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .wish-item .message {
+            color: white;
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* Halaman 6 - Terima Kasih */
+        .page-6 {
+            background: linear-gradient(135deg, #2ebf91 0%, #8360c3 100%);
+            position: relative;
+        }
+
+        .page-6::before {
+            content: '🤲';
+            position: absolute;
+            font-size: 180px;
+            opacity: 0.05;
+            top: 12%;
+            left: 10%;
+            pointer-events: none;
+        }
+
+        .page-6::after {
+            content: '💚';
+            position: absolute;
+            font-size: 130px;
+            opacity: 0.06;
+            bottom: 18%;
+            right: 12%;
+            pointer-events: none;
+        }
+
+        /* Halaman 7 - Generator Link */
+        .page-7 {
+            background: linear-gradient(135deg, #0BA360 0%, #3CBA92 100%);
+            position: relative;
+        }
+
+        .page-7::before {
+            content: '📝';
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.05;
+            top: 15%;
+            right: 10%;
+            pointer-events: none;
+        }
+
+        .thankyou-content {
+            background: transparent;
+            padding: 50px 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .thankyou-content h2 {
+            color: white;
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.5px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .thankyou-content p {
+            color: white;
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+        }
+
+        .thankyou-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: white;
+            color: #667eea;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .page-indicator {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .indicator-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            transition: all 0.3s ease;
+        }
+
+        .indicator-dot.active {
+            background: white;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 768px) {
+            .landing-content,
+            .profile-card,
+            .event-details,
+            .maps-container,
+            .countdown-wishes,
+            .thankyou-content {
+                padding: 30px 20px;
+            }
+
+            .landing-content h1,
+            .profile-card h2,
+            .event-details h2,
+            .maps-container h2,
+            .countdown-wishes h2,
+            .thankyou-content h2 {
+                font-size: 2em;
+            }
+
+            .countdown {
+                gap: 10px;
+            }
+
+            .countdown-item {
+                min-width: 80px;
+                padding: 15px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Indicators -->
+    <div class="page-indicator">
+        <div class="indicator-dot active"></div>
+        <div class="indicator-dot"></div>
+        <div class="indicator-dot"></div>
+        <div class="indicator-dot"></div>
+        <div class="indicator-dot"></div>
+        <div class="indicator-dot"></div>
+    </div>
+
+    <!-- Halaman 1: Landing -->
+    <div class="page page-1 active">
+        <div class="landing-content">
+            <!-- Foto Anak -->
+            <div class="landing-photo">
+                <div class="photo-circle">
+                    <img src="assets/foto-azka.jpg" alt="Azka" id="landingPhoto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="photo-placeholder" style="display: none;">👦</div>
+                </div>
+            </div>
+            
+            <h1>✨ Undangan Khitanan ✨</h1>
+            <div class="child-name">Azka</div>
+            <p class="subtitle">Kepada Yth.</p>
+            <div class="guest-name" id="guestNameDisplay">Bapak/Ibu [Nama Tamu]</div>
+            <p style="color: #666; margin: 20px 0;">Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu untuk hadir di acara khitanan putra kami</p>
+            <button class="btn" onclick="goToPage(2)">Buka Undangan</button>
+        </div>
+    </div>
+
+    <!-- Halaman 2: Profil -->
+    <div class="page page-2 hidden">
+        <div class="profile-card">
+            <div class="profile-photo">👦</div>
+            <h2>Azka</h2>
+            <div class="profile-info">
+                <p><strong>Putra dari:</strong></p>
+                <p>Bapak Mahmud & Ibu Mahmudah</p>
+                <p style="margin-top: 20px;">Usia: 7 Tahun</p>
+                <p>Alhamdulillah, dengan penuh rasa syukur kami mengundang Bapak/Ibu untuk hadir dan memberikan doa restu pada acara khitanan putra kami tercinta.</p>
+            </div>
+            <button class="btn" onclick="goToPage(3)">Lihat Detail Acara</button>
+        </div>
+    </div>
+
+    <!-- Halaman 3: Detail Acara -->
+    <div class="page page-3 hidden">
+        <div class="event-details">
+            <h2>📅 Detail Acara</h2>
+            
+            <div class="detail-item">
+                <div class="icon">📅</div>
+                <h3>Tanggal</h3>
+                <p>Sabtu, 13 Desember 2025</p>
+            </div>
+
+            <div class="detail-item">
+                <div class="icon">🕐</div>
+                <h3>Waktu</h3>
+                <p>09.00 WIB - Selesai</p>
+            </div>
+
+            <div class="detail-item">
+                <div class="icon">📍</div>
+                <h3>Alamat</h3>
+                <p>Jl. Anggrek III No.2<br>
+                Bahagia, Kec. Babelan<br>
+                Kabupaten Bekasi, Jawa Barat 17610</p>
+            </div>
+
+            <button class="btn" onclick="goToPage(4)">Lihat Lokasi</button>
+        </div>
+    </div>
+
+    <!-- Halaman 4: Maps -->
+    <div class="page page-4 hidden">
+        <div class="maps-container">
+            <h2>🗺️ Lokasi Acara</h2>
+            <iframe 
+                class="map-frame"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.8922!2d107.0058!3d-6.2575!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e698d8a8c8c8c8d%3A0x1234567890abcdef!2sJl.%20Anggrek%20III%20No.2%2C%20Bahagia%2C%20Kec.%20Babelan%2C%20Kabupaten%20Bekasi%2C%20Jawa%20Barat%2017610!5e0!3m2!1sid!2sid!4v1234567890124!5m2!1sid!2sid"
+                allowfullscreen="" 
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+            <p style="text-align: center; margin-top: 20px; color: #666;">
+                Klik pada peta untuk membuka di Google Maps
+            </p>
+            <button class="btn" onclick="goToPage(5)" style="display: block; margin: 20px auto 0;">Lanjutkan</button>
+        </div>
+    </div>
+
+    <!-- Halaman 5: Countdown & Ucapan -->
+    <div class="page page-5 hidden">
+        <div class="countdown-wishes">
+            <h2>⏰ Hitung Mundur</h2>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <span class="number" id="days">00</span>
+                    <span class="label">Hari</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="number" id="hours">00</span>
+                    <span class="label">Jam</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="number" id="minutes">00</span>
+                    <span class="label">Menit</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="number" id="seconds">00</span>
+                    <span class="label">Detik</span>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 40px;">💌 Kirim Ucapan</h2>
+            <form class="wishes-form" onsubmit="submitWish(event)">
+                <input type="text" id="wishName" placeholder="Nama Anda" required>
+                <textarea id="wishMessage" placeholder="Tulis ucapan dan doa untuk Azka..." required></textarea>
+                <button type="submit" class="btn" style="width: 100%;">Kirim Ucapan</button>
+            </form>
+
+            <div class="wishes-list" id="wishesList">
+                <!-- Ucapan akan ditampilkan di sini -->
+            </div>
+
+            <button class="btn" onclick="goToPage(6)" style="width: 100%; margin-top: 20px;">Selesai</button>
+        </div>
+    </div>
+
+    <!-- Halaman 6: Terima Kasih -->
+    <div class="page page-6 hidden">
+        <div class="thankyou-content">
+            <div class="thankyou-icon">🙏</div>
+            <h2>Terima Kasih</h2>
+            <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
+            <p style="font-style: italic; color: #999; font-size: 1.1em;">Wassalamu'alaikum Wr. Wb.</p>
+            <p style="margin-top: 30px; font-weight: bold; color: #333;">Keluarga Besar<br>Bpk. Mahmud & Ibu Mahmudah</p>
+            
+            <button class="btn" id="btnGeneratorLink" onclick="goToPage(7)" style="margin: 30px auto 0; display: block; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                🔗 Generate Link untuk Tamu Lain
+            </button>
+        </div>
+    </div>
+
+    <!-- Halaman 7: Generator Link (Hidden - untuk admin) -->
+    <div class="page page-7 hidden">
+        <div class="thankyou-content" style="max-width: 700px;">
+            <h2 style="color: #667eea;">🔗 Generator Link Undangan</h2>
+            <p style="color: #666; margin-bottom: 30px;">Buat link personal untuk setiap tamu undangan</p>
+            
+            <div class="wishes-form">
+                <input type="text" id="guestNameInput" placeholder="Masukkan nama tamu (contoh: Bapak Budi)" style="width: 100%; padding: 15px; border: 2px solid #f0f0f0; border-radius: 10px; font-size: 1em; margin-bottom: 15px;">
+                <button class="btn" onclick="generateLink()" style="width: 100%;">Generate Link</button>
+            </div>
+
+            <div id="generatedLinkSection" style="margin-top: 30px; display: none;">
+                <div style="background: #f8f9ff; padding: 20px; border-radius: 10px; border-left: 4px solid #667eea;">
+                    <h3 style="color: #333; margin-bottom: 15px;">Link untuk: <span id="generatedFor" style="color: #667eea;"></span></h3>
+                    <div style="background: white; padding: 15px; border-radius: 8px; word-break: break-all; font-family: monospace; font-size: 0.9em; color: #666; margin-bottom: 15px;" id="generatedLink"></div>
+                    <button class="btn" onclick="copyLink()" style="width: 100%;">📋 Copy Link</button>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; padding: 20px; background: #fff8e1; border-radius: 10px; border-left: 4px solid #ffc107;">
+                <h4 style="color: #f57c00; margin-bottom: 10px;">💡 Cara Menggunakan:</h4>
+                <ol style="color: #666; line-height: 1.8; padding-left: 20px;">
+                    <li>Masukkan nama tamu yang ingin diundang</li>
+                    <li>Klik tombol "Generate Link"</li>
+                    <li>Copy link yang muncul</li>
+                    <li>Kirim link tersebut ke tamu via WhatsApp, Email, atau SMS</li>
+                    <li>Saat tamu membuka link, nama mereka akan otomatis muncul</li>
+                </ol>
+            </div>
+
+            <p style="margin-top: 20px; color: #999; font-size: 0.9em; text-align: center;">
+                Untuk kembali ke undangan, <a href="#" onclick="goToPage(1); return false;" style="color: #667eea; text-decoration: underline;">klik di sini</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn" onclick="previousPage()" disabled>←</button>
+        <button class="nav-btn" id="nextBtn" onclick="nextPage()">→</button>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 6; // Halaman 7 hanya bisa diakses via tombol khusus
+        let countdownStarted = false;
+        let countdownInterval = null;
+
+        // Baca nama tamu dari URL saat halaman dimuat
+        function getGuestNameFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('to') || null;
+        }
+
+        // Set nama tamu di halaman landing
+        function setGuestName() {
+            const guestName = getGuestNameFromURL();
+            const guestNameDisplay = document.getElementById('guestNameDisplay');
+            const btnGeneratorLink = document.getElementById('btnGeneratorLink');
+            
+            if (guestName) {
+                // Jika ada nama tamu di URL, tampilkan nama dan sembunyikan tombol generator
+                guestNameDisplay.textContent = decodeURIComponent(guestName);
+                if (btnGeneratorLink) {
+                    btnGeneratorLink.style.display = 'none';
+                }
+            } else {
+                // Jika tidak ada nama tamu, tampilkan default dan tampilkan tombol generator
+                guestNameDisplay.textContent = 'Bapak/Ibu [Nama Tamu]';
+                if (btnGeneratorLink) {
+                    btnGeneratorLink.style.display = 'block';
+                }
+            }
+        }
+
+        // Generate link dengan nama tamu
+        function generateLink() {
+            const guestName = document.getElementById('guestNameInput').value.trim();
+            
+            if (!guestName) {
+                alert('Mohon masukkan nama tamu terlebih dahulu!');
+                return;
+            }
+
+            const baseURL = window.location.origin + window.location.pathname;
+            const generatedURL = `${baseURL}?to=${encodeURIComponent(guestName)}`;
+            
+            document.getElementById('generatedFor').textContent = guestName;
+            document.getElementById('generatedLink').textContent = generatedURL;
+            document.getElementById('generatedLinkSection').style.display = 'block';
+        }
+
+        // Copy link ke clipboard
+        function copyLink() {
+            const linkText = document.getElementById('generatedLink').textContent;
+            
+            // Cara modern untuk copy
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(linkText).then(() => {
+                    alert('✅ Link berhasil dicopy! Silakan kirim ke tamu undangan.');
+                }).catch(() => {
+                    fallbackCopyLink(linkText);
+                });
+            } else {
+                fallbackCopyLink(linkText);
+            }
+        }
+
+        // Fallback copy untuk browser lama
+        function fallbackCopyLink(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                alert('✅ Link berhasil dicopy! Silakan kirim ke tamu undangan.');
+            } catch (err) {
+                alert('❌ Gagal copy link. Silakan copy manual.');
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        function goToPage(pageNum) {
+            // Hide all pages first
+            const allPages = document.querySelectorAll('.page');
+            allPages.forEach(page => {
+                page.classList.remove('active');
+                page.classList.add('hidden');
+            });
+            
+            // Show target page
+            const targetPage = document.querySelector(`.page-${pageNum}`);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                setTimeout(() => {
+                    targetPage.classList.add('active');
+                }, 50);
+            }
+
+            // Halaman 7 tidak mengubah currentPage untuk navigasi normal
+            if (pageNum !== 7) {
+                currentPage = pageNum;
+                updateNavButtons();
+                updateIndicators();
+            } else {
+                // Hide navigation untuk halaman generator
+                document.querySelector('.nav-buttons').style.display = 'none';
+                document.querySelector('.page-indicator').style.display = 'none';
+            }
+
+            // Start countdown when reaching page 5
+            if (pageNum === 5 && !countdownStarted) {
+                startCountdown();
+                countdownStarted = true;
+            }
+
+            // Show navigation kembali saat kembali dari halaman 7
+            if (pageNum >= 1 && pageNum <= 6) {
+                document.querySelector('.nav-buttons').style.display = 'flex';
+                document.querySelector('.page-indicator').style.display = 'flex';
+            }
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                goToPage(currentPage + 1);
+            }
+        }
+
+        function previousPage() {
+            if (currentPage > 1) {
+                goToPage(currentPage - 1);
+            }
+        }
+
+        function updateNavButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages;
+        }
+
+        function updateIndicators() {
+            const dots = document.querySelectorAll('.indicator-dot');
+            dots.forEach((dot, index) => {
+                if (index === currentPage - 1) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // Countdown Timer
+        function startCountdown() {
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+
+            const eventDate = new Date('2025-12-13T09:00:00').getTime();
+            
+            const updateCountdown = () => {
+                const now = new Date().getTime();
+                const distance = eventDate - now;
+
+                if (distance < 0) {
+                    document.getElementById('days').textContent = '00';
+                    document.getElementById('hours').textContent = '00';
+                    document.getElementById('minutes').textContent = '00';
+                    document.getElementById('seconds').textContent = '00';
+                    if (countdownInterval) {
+                        clearInterval(countdownInterval);
+                    }
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            };
+
+            updateCountdown();
+            countdownInterval = setInterval(updateCountdown, 1000);
+        }
+
+        // Wishes System
+        let wishes = [
+            // Ucapan akan muncul di sini setelah tamu mengirim
+        ];
+
+        function displayWishes() {
+            const wishesList = document.getElementById('wishesList');
+            wishesList.innerHTML = wishes.map(wish => `
+                <div class="wish-item">
+                    <div class="name">${wish.name}</div>
+                    <div class="message">${wish.message}</div>
+                </div>
+            `).join('');
+        }
+
+        function submitWish(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('wishName').value;
+            const message = document.getElementById('wishMessage').value;
+
+            wishes.unshift({ name, message });
+            displayWishes();
+
+            // Reset form
+            document.getElementById('wishName').value = '';
+            document.getElementById('wishMessage').value = '';
+
+            // Show success message
+            alert('Terima kasih atas ucapan dan doanya! 🙏');
+        }
+
+        // Initialize
+        displayWishes();
+        updateNavButtons();
+        updateIndicators();
+        setGuestName(); // Set nama tamu dari URL
+    </script>
+</body>
+</html>
